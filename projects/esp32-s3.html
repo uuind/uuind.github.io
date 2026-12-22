@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom ESP32-S3 Development Board | Dylan Win</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html">Dylan Win</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Projects</a>
+        <a href="../assets/Dylan_Win_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="mailto:dylanwind873@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">← Back to Portfolio</a></div>
+      <h1>Custom ESP32-S3 Development Board — MP3 Player &amp; Matter Smart-Light Controller</h1>
+      <p class="article-lead">
+        Independent 2-layer EasyEDA Pro hardware design repurposed across two physical products: a portable Li-ion stereo MP3 player and a wall-mounted Matter-capable smart-light controller.
+      </p>
+      <div class="article-meta">
+        <span><strong>Type:</strong> Independent Hardware Project</span>
+        <span><strong>Revisions:</strong> Rev 1 → Rev 2</span>
+        <span><strong>EDA:</strong> EasyEDA Pro</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href="../assets/esp32_s3_dev_board_portfolio.pdf" target="_blank" rel="noopener">Download Full PDF Write-Up</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="article-body">
+      <h2>Single-Board Dual Reuse</h2>
+      <p>
+        Originally architected as a tactile portable MP3 player, the same 80.0 × 50.0 mm PCB was designed with sufficient wireless connectivity (Wi-Fi / BLE 5), input peripherals, and clean power management to serve directly inside a wall-mounted enclosure as a Matter smart-light controller (e.g., controlling Linkind A19 smart bulbs).
+      </p>
+
+      <div class="kpi-row cols-4">
+        <div class="kpi-box">
+          <div class="kpi-num">80 × 50 mm</div>
+          <div class="kpi-lbl">2-layer rigid PCB (~3,863 mm² net)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">86 Parts</div>
+          <div class="kpi-lbl">Single-sided top assembly</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">3.3 / 1.8 V</div>
+          <div class="kpi-lbl">Dual-domain audio &amp; logic rails</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">125 Vias</div>
+          <div class="kpi-lbl">19.26 × 6.69 mm RF antenna cutout</div>
+        </div>
+      </div>
+
+      <h2>Hardware Architecture</h2>
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 800 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESP32-S3 Dev Board power, MCU, audio, and user interface block diagram">
+          <defs>
+            <marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <!-- Power block -->
+          <rect x="12" y="18" width="210" height="168" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <rect x="12" y="18" width="210" height="30" rx="7" fill="#0f172a"/>
+          <rect x="12" y="36" width="210" height="12" fill="#0f172a"/>
+          <text x="117" y="38" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">Power &amp; Charging</text>
+          <text x="24" y="70" fill="#1e293b" font-family="sans-serif" font-size="9.8">• USB-C 5 V + Li-ion Battery</text>
+          <text x="24" y="92" fill="#1e293b" font-family="sans-serif" font-size="9.8">• BQ24070RHLR power-path</text>
+          <text x="24" y="114" fill="#1e293b" font-family="sans-serif" font-size="9.8">• TLV62569DBVR buck (3.315 V)</text>
+          <text x="24" y="136" fill="#1e293b" font-family="sans-serif" font-size="9.8">• HR6206A18T3 LDO (1.8 V)</text>
+          <text x="24" y="160" fill="#475569" font-family="sans-serif" font-size="9">Isolated analog/digital rails</text>
+
+          <line x1="224" y1="102" x2="274" y2="102" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-s)"/>
+          <text x="249" y="92" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="8.5" font-weight="700">3.3 V</text>
+
+          <!-- MCU block -->
+          <rect x="276" y="18" width="236" height="168" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+          <rect x="276" y="18" width="236" height="30" rx="7" fill="#2563eb"/>
+          <rect x="276" y="36" width="236" height="12" fill="#2563eb"/>
+          <text x="394" y="38" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">ESP32-S3-WROOM-1-N16R8</text>
+          <text x="288" y="70" fill="#1e293b" font-family="sans-serif" font-size="9.8">• Dual-core Wi-Fi / BLE 5 MCU</text>
+          <text x="288" y="92" fill="#1e293b" font-family="sans-serif" font-size="9.8">• microSD slot (SPI audio storage)</text>
+          <text x="288" y="114" fill="#1e293b" font-family="sans-serif" font-size="9.8">• EC11L1525G01 rotary encoder</text>
+          <text x="288" y="136" fill="#1e293b" font-family="sans-serif" font-size="9.8">• 2× Kailh hot-swap sockets</text>
+          <text x="288" y="160" fill="#475569" font-family="sans-serif" font-size="9">MP3 playback &amp; Matter control</text>
+
+          <line x1="514" y1="102" x2="564" y2="102" stroke="#2563eb" stroke-width="2" marker-start="url(#arrow-s)" marker-end="url(#arrow-s)"/>
+          <text x="539" y="88" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="8.2" font-weight="700">I2S / I2C</text>
+          <text x="539" y="116" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="7.8">3.3↔1.8 V</text>
+
+          <!-- Audio block -->
+          <rect x="566" y="18" width="222" height="168" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <rect x="566" y="18" width="222" height="30" rx="7" fill="#0f172a"/>
+          <rect x="566" y="36" width="222" height="12" fill="#0f172a"/>
+          <text x="677" y="38" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">1.8 V Stereo Audio</text>
+          <text x="578" y="70" fill="#1e293b" font-family="sans-serif" font-size="9.8">• SN74AVC4T245PWR (I2S)</text>
+          <text x="578" y="92" fill="#1e293b" font-family="sans-serif" font-size="9.8">• DMG1024UV-7 (I2C shift)</text>
+          <text x="578" y="114" fill="#1e293b" font-family="sans-serif" font-size="9.8">• NAU88L21YG stereo codec</text>
+          <text x="578" y="136" fill="#1e293b" font-family="sans-serif" font-size="9.8">• PJ-320D 3.5 mm jack</text>
+          <text x="578" y="160" fill="#475569" font-family="sans-serif" font-size="9">R2: 0 Ω OUT_GND link (R36)</text>
+        </svg>
+        <figcaption>Dual-domain power, compute, input, and 1.8 V audio architecture shared by both product enclosures.</figcaption>
+      </figure>
+
+      <h2>Key Technical Specs &amp; Revision Notes</h2>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>R1 → R2 Progression</h3>
+          <ul>
+            <li>Added <code>R36</code> (0 Ω) linking <code>OUT_GND</code> to <code>GND</code> for controlled ground return.</li>
+            <li>Rotated inductor <code>L2</code> and shifted <code>C10</code> closer to <code>U7</code> to tighten switching loops.</li>
+            <li>Nudged <code>SW1</code> placement, reduced vias (126 → 125), and organized schematic into 7 subsystem blocks.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h3>Planned R3 Review Checklist</h3>
+          <ul>
+            <li>Add ESD/TVS protection across USB-C, 3.5 mm jack, microSD, and tactile switches.</li>
+            <li>Verify <code>R36</code> against <code>NAU88L21</code> cap-less <code>HPFB</code> mode.</li>
+            <li>Expose <code>TXD0</code>/<code>RXD0</code> UART and rail test pads; confirm <code>BQ24070</code> <code>TS</code> NTC configuration.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">Subsystem</th>
+              <th style="width: 72%;">Selected Components</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>MCU &amp; RF</strong></td><td><code>ESP32-S3-WROOM-1-N16R8</code> with 19.26 × 6.69 mm keepout antenna cutout</td></tr>
+            <tr><td><strong>Audio Codec</strong></td><td><code>NAU88L21YG</code> 1.8 V stereo I2S codec + <code>PJ-320D</code> 3.5 mm headphone jack</td></tr>
+            <tr><td><strong>Level Shifting</strong></td><td><code>SN74AVC4T245PWR</code> (I2S bus) and <code>DMG1024UV-7</code> (I2C bus)</td></tr>
+            <tr><td><strong>Power Path</strong></td><td><code>BQ24070RHLR</code> Li-ion charger, <code>TLV62569DBVR</code> buck (3.315 V), <code>HR6206A18T3</code> 1.8 V LDO</td></tr>
+            <tr><td><strong>User Input &amp; Storage</strong></td><td><code>EC11L1525G01</code> rotary encoder, 2× <code>CPG151101D13</code> Kailh hot-swap sockets, microSD slot</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Dylan Win</span>
+      <a href="../index.html">← Return to Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>

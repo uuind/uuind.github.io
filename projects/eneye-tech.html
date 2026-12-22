@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eneye Tech — Automated Room-Scanning Device | Dylan Win</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html">Dylan Win</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Projects</a>
+        <a href="../assets/Dylan_Win_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="mailto:dylanwind873@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">← Back to Portfolio</a></div>
+      <h1>Automated Room-Scanning Device — Eneye Tech</h1>
+      <p class="article-lead">
+        NDA-safe public overview of an automated thermal, depth, and visual room-scanning platform developed for residential home energy auditing.
+      </p>
+      <div class="article-meta">
+        <span><strong>Role:</strong> Former Mechatronics Engineer</span>
+        <span><strong>Dates:</strong> August 2024 – November 2026</span>
+        <span><strong>Scope:</strong> Hardware · Firmware · DFM · Calibration</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href="../assets/eneye_tech_public_nda_safe.pdf" target="_blank" rel="noopener">Download NDA-Safe PDF</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="article-body">
+      <h2>Project Overview</h2>
+      <p>
+        From August 2024 to November 2026, I co-developed an automated room-scanning device at Eneye Tech that captured aligned thermal, depth, and visual data for home energy auditing. Across multiple Alpha and Beta revisions, I owned full-stack mechatronics work spanning multi-board PCB iteration, embedded C++/Python firmware, precision pan-tilt motion control, bilingual manufacturing automation, and international supplier coordination.
+      </p>
+
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-num">~48%</div>
+          <div class="kpi-lbl">Lower mean capture power draw across Beta revisions</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">~45%</div>
+          <div class="kpi-lbl">Lower peak capture power across Beta revisions</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">~42%</div>
+          <div class="kpi-lbl">Lower peak current draw across Beta revisions</div>
+        </div>
+      </div>
+
+      <h2>Conceptual System Architecture</h2>
+      <p>
+        Early prototypes used a single-board computer (Raspberry Pi CM4) for capture and coordination. To lower power draw and streamline electro-mechanical integration, we migrated the platform to a dual-ESP32-S3 architecture partitioned across a rotating sensing head, a stationary motion and power body, and an external manufacturing and calibration suite.
+      </p>
+
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 820 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual system architecture connecting Head Sensing Module, Body Control and Motion Module, and Manufacturing and Calibration Suite">
+          <defs>
+            <marker id="arrow-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="10" y="16" width="216" height="162" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="10" y="16" width="216" height="34" rx="7" fill="#0f172a"/>
+          <rect x="10" y="38" width="216" height="12" fill="#0f172a"/>
+          <text x="118" y="38" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11.5" font-weight="700">Head Sensing Module</text>
+          <text x="24" y="72" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Dual-ESP32-S3 node (Sensing)</text>
+          <text x="24" y="92" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Thermal imaging array</text>
+          <text x="24" y="112" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Depth / ranging sensor</text>
+          <text x="24" y="132" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Visual camera module</text>
+          <text x="24" y="156" fill="#475569" font-family="sans-serif" font-size="9.2">Synchronized multi-modal capture</text>
+
+          <line x1="231" y1="97" x2="297" y2="97" stroke="#2563eb" stroke-width="2.2" marker-start="url(#arrow-e)" marker-end="url(#arrow-e)"/>
+          <text x="264" y="84" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="9.5" font-weight="700">Slip Ring</text>
+          <text x="264" y="114" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="8.6">Power &amp; Data</text>
+
+          <rect x="302" y="16" width="216" height="162" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="302" y="16" width="216" height="34" rx="7" fill="#0f172a"/>
+          <rect x="302" y="38" width="216" height="12" fill="#0f172a"/>
+          <text x="410" y="38" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11.5" font-weight="700">Body Control &amp; Motion</text>
+          <text x="316" y="72" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Dual-ESP32-S3 node (Control)</text>
+          <text x="316" y="92" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Integrated pan/tilt motor control</text>
+          <text x="316" y="112" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Magnetic homing &amp; IMU feedback</text>
+          <text x="316" y="132" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Power-path &amp; battery protection</text>
+          <text x="316" y="156" fill="#475569" font-family="sans-serif" font-size="9.2">Timekeeping &amp; sweep orchestration</text>
+
+          <line x1="523" y1="97" x2="589" y2="97" stroke="#2563eb" stroke-width="2.2" marker-start="url(#arrow-e)" marker-end="url(#arrow-e)"/>
+          <text x="556" y="84" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="9.5" font-weight="700">USB / Serial</text>
+          <text x="556" y="114" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="8.6">Test &amp; Flash</text>
+
+          <rect x="594" y="16" width="216" height="162" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+          <rect x="594" y="16" width="216" height="34" rx="7" fill="#2563eb"/>
+          <rect x="594" y="38" width="216" height="12" fill="#2563eb"/>
+          <text x="702" y="38" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11.5" font-weight="700">Manufacturing &amp; Calibration</text>
+          <text x="608" y="72" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Cross-platform Python CLI</text>
+          <text x="608" y="92" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Web-based GUI (EN / JP)</text>
+          <text x="608" y="112" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Serial tracking &amp; diagnostics</text>
+          <text x="608" y="132" fill="#1e293b" font-family="sans-serif" font-size="10.2">• Firmware verification checks</text>
+          <text x="608" y="156" fill="#475569" font-family="sans-serif" font-size="9.2">Sub-pixel camera calibration</text>
+        </svg>
+        <figcaption>High-level conceptual architecture across sensing, motion control, and production tooling.</figcaption>
+      </figure>
+
+      <h2>Relative Power Optimization Across Beta Revisions</h2>
+      <p>
+        Iterating power-path protection, rail regulation, and capture sequencing across Beta revisions significantly lowered electrical demand and improved power-delivery stability. The chart below shows normalized percentage reductions relative to an earlier Beta baseline (100%).
+      </p>
+
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 740 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relative bar chart of percentage reductions across Beta revisions">
+          <line x1="185" y1="26" x2="185" y2="158" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="295" y1="26" x2="295" y2="158" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="405" y1="26" x2="405" y2="158" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="515" y1="26" x2="515" y2="158" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="625" y1="26" x2="625" y2="158" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+
+          <text x="185" y="176" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="9">0%</text>
+          <text x="295" y="176" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="9">25%</text>
+          <text x="405" y="176" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="9">50%</text>
+          <text x="515" y="176" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="9">75%</text>
+          <text x="625" y="176" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="9">100% (Earlier Beta)</text>
+
+          <rect x="185" y="4" width="12" height="10" rx="2" fill="#cbd5e1"/>
+          <text x="202" y="13" fill="#475569" font-family="sans-serif" font-size="9.5">Earlier Beta Baseline (100%)</text>
+          <rect x="385" y="4" width="12" height="10" rx="2" fill="#2563eb"/>
+          <text x="402" y="13" fill="#0f172a" font-family="sans-serif" font-size="9.5" font-weight="600">Optimized Beta Revision (Relative %)</text>
+
+          <text x="175" y="51" text-anchor="end" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="600">Mean Capture Draw</text>
+          <rect x="185" y="34" width="440" height="11" rx="2" fill="#cbd5e1"/>
+          <rect x="185" y="48" width="228.8" height="14" rx="2" fill="#2563eb"/>
+          <text x="422" y="59" fill="#0f172a" font-family="sans-serif" font-size="9.5" font-weight="700">~52% (−48%)</text>
+
+          <text x="175" y="96" text-anchor="end" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="600">Peak Capture Power</text>
+          <rect x="185" y="79" width="440" height="11" rx="2" fill="#cbd5e1"/>
+          <rect x="185" y="93" width="242" height="14" rx="2" fill="#2563eb"/>
+          <text x="435" y="104" fill="#0f172a" font-family="sans-serif" font-size="9.5" font-weight="700">~55% (−45%)</text>
+
+          <text x="175" y="141" text-anchor="end" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="600">Peak Current Draw</text>
+          <rect x="185" y="124" width="440" height="11" rx="2" fill="#cbd5e1"/>
+          <rect x="185" y="138" width="255.2" height="14" rx="2" fill="#2563eb"/>
+          <text x="448" y="149" fill="#0f172a" font-family="sans-serif" font-size="9.5" font-weight="700">~58% (−42%)</text>
+        </svg>
+        <figcaption>Relative capture power reductions normalized to an earlier Beta baseline (exact raw electrical values omitted for confidentiality).</figcaption>
+      </figure>
+
+      <h2>Key Engineering Contributions</h2>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>Hardware &amp; Power Systems</h3>
+          <ul>
+            <li>Iterated multi-board PCB and electro-mechanical designs from Alpha to Beta revisions.</li>
+            <li>Transitioned from Raspberry Pi CM4 to a dual-ESP32-S3 architecture with integrated motor control and power-path protection.</li>
+            <li>Improved power-delivery stability across combined sensing and actuator sweeps.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h3>Embedded Firmware &amp; Motion</h3>
+          <ul>
+            <li>Built C++ and Python firmware for synchronized thermal, depth, and visual capture pipelines.</li>
+            <li>Implemented magnetic homing and backlash-compensated tilt motion control.</li>
+            <li>Automated dynamic sweep workflows for repeatable room coverage.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h3>Manufacturing &amp; Calibration Suite</h3>
+          <ul>
+            <li>Developed a cross-platform Python CLI and web-based GUI supporting English and Japanese operators.</li>
+            <li>Added unit serial tracking, automated firmware verification, and safety checks.</li>
+            <li>Engineered sub-pixel camera calibration routines to align sensing frames.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h3>Sourcing &amp; DFM</h3>
+          <ul>
+            <li>Sourced and validated electrical and mechanical components for reliability and cost targets.</li>
+            <li>Applied DFM best practices to CNC-machined and 3D-printed structural parts.</li>
+            <li>Coordinated prototyping and revisions with suppliers across the US, Japan, and China.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <em>Note: Proprietary schematics, detailed BOMs, and internal production metrics are intentionally omitted to respect confidentiality. Happy to discuss architecture and engineering trade-offs in interviews.</em>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Dylan Win</span>
+      <a href="../index.html">← Return to Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>

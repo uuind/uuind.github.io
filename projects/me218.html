@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanford ME 218 Mechatronics Series | Dylan Win</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html">Dylan Win</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Projects</a>
+        <a href="../assets/Dylan_Win_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="mailto:dylanwind873@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">← Back to Portfolio</a></div>
+      <h1>Stanford ME 218 Mechatronics Series (2025–2026)</h1>
+      <p class="article-lead">
+        Three quarter-long team mechatronics builds covering bare-metal event-driven PIC32 firmware in C, dual-MCU SPI networking, XBee wireless watercraft, and electro-mechanical integration.
+      </p>
+      <div class="article-meta">
+        <span><strong>Institution:</strong> Stanford University</span>
+        <span><strong>Sequence:</strong> ME 218A · 218B · 218C</span>
+        <span><strong>Year:</strong> Fall 2025 – Spring 2026</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href="../assets/dylan_win_me218_portfolio.pdf" target="_blank" rel="noopener">Download Full PDF Portfolio</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="article-body">
+      <h2>ME 218A — STEAM Engine Sim (Fall 2025)</h2>
+      <p>
+        Built with Soy Choi and Safacan Kok (<a href="https://sites.google.com/stanford.edu/steamenginesim" target="_blank" rel="noopener">Project Google Site ↗</a>). An interactive 1800s locomotive Karlnival arcade machine on a <code>PIC32MX170F256B</code> using the Events &amp; Services Framework (6 services including a 1 Hz <code>TrainService</code> physics tick and 5 fail codes) housed in a laser-cut 1/8&Prime; birch plywood and acrylic enclosure ($49.71 out-of-pocket BOM).
+      </p>
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 760 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ME 218A STEAM Engine Sim block diagram">
+          <defs>
+            <marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="12" y="14" width="215" height="92" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="119" y="37" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="700">Operator Inputs</text>
+          <text x="26" y="59" fill="#475569" font-family="sans-serif" font-size="9.5">• MAX4466 blow-tube mic</text>
+          <text x="26" y="77" fill="#475569" font-family="sans-serif" font-size="9.5">• 10 kΩ throttle potentiometer</text>
+          <text x="26" y="95" fill="#475569" font-family="sans-serif" font-size="9.5">• 4-stage rotary switch</text>
+
+          <line x1="229" y1="60" x2="271" y2="60" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-a)"/>
+
+          <rect x="273" y="14" width="210" height="92" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="378" y="37" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="10.5" font-weight="700">PIC32MX170F256B</text>
+          <text x="287" y="59" fill="#1e293b" font-family="sans-serif" font-size="9.5">• Events &amp; Services (6 services)</text>
+          <text x="287" y="77" fill="#1e293b" font-family="sans-serif" font-size="9.5">• 1 Hz TrainService physics tick</text>
+          <text x="287" y="95" fill="#1e293b" font-family="sans-serif" font-size="9.5">• 74ACT244 3.3 V → 5 V shift</text>
+
+          <line x1="485" y1="60" x2="527" y2="60" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-a)"/>
+
+          <rect x="529" y="14" width="219" height="92" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="638" y="37" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="700">Displays &amp; Actuators</text>
+          <text x="543" y="59" fill="#475569" font-family="sans-serif" font-size="9.5">• MAX7219 LED matrix + NeoPixels</text>
+          <text x="543" y="77" fill="#475569" font-family="sans-serif" font-size="9.5">• 3× gauge servos (MG90S/SF90)</text>
+          <text x="543" y="95" fill="#475569" font-family="sans-serif" font-size="9.5">• 0–90° gear dispenser servo</text>
+        </svg>
+        <figcaption>ME 218A STEAM Engine Sim — bare-metal PIC32 input, state-machine logic, and level-shifted 5 V outputs.</figcaption>
+      </figure>
+
+      <h2>ME 218B — Orange Creamsicle (Winter 2026)</h2>
+      <p>
+        Built with Team 6 (Tianyu Tu and Ivy Ye; <a href="https://sites.google.com/stanford.edu/me218b-2026-orange-creamsicle" target="_blank" rel="noopener">Project Google Site ↗</a>). An autonomous coal-ball acquisition and launching robot using a dual-<code>PIC32MX170F256B</code> SPI Leader/Follower architecture, 14 V Power Delivery Board (3.3 V / 5 V / 14 V), and Onshape-designed dual-plate acrylic chassis.
+      </p>
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 760 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ME 218B Orange Creamsicle dual-PIC32 SPI architecture">
+          <defs>
+            <marker id="arrow-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="12" y="14" width="215" height="96" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="119" y="37" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="700">Sensing &amp; Power</text>
+          <text x="26" y="59" fill="#475569" font-family="sans-serif" font-size="9.5">• 5× tape sensors (PD line follow)</text>
+          <text x="26" y="77" fill="#475569" font-family="sans-serif" font-size="9.5">• IR beacon Input Capture</text>
+          <text x="26" y="95" fill="#475569" font-family="sans-serif" font-size="9.5">• 14 V PDB (3.3 V / 5 V / 14 V)</text>
+
+          <line x1="229" y1="62" x2="271" y2="62" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-b)"/>
+
+          <rect x="273" y="14" width="210" height="96" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="378" y="37" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="10.5" font-weight="700">Dual PIC32MX (SPI)</text>
+          <text x="287" y="59" fill="#1e293b" font-family="sans-serif" font-size="9.5">• Leader MCU: strategy &amp; shooter</text>
+          <text x="287" y="77" fill="#1e293b" font-family="sans-serif" font-size="9.5">• Follower MCU: drive &amp; sensing</text>
+          <text x="287" y="95" fill="#1e293b" font-family="sans-serif" font-size="9.5">• PI wheel encoder speed control</text>
+
+          <line x1="485" y1="62" x2="527" y2="62" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-b)"/>
+
+          <rect x="529" y="14" width="219" height="96" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="638" y="37" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="700">Drive &amp; Launch</text>
+          <text x="543" y="59" fill="#475569" font-family="sans-serif" font-size="9.5">• 2× Igarashi 33GN2732 motors</text>
+          <text x="543" y="77" fill="#475569" font-family="sans-serif" font-size="9.5">• 3× MG995 positional servos</text>
+          <text x="543" y="95" fill="#475569" font-family="sans-serif" font-size="9.5">• HSR-1425CR rack shooter (~70°)</text>
+        </svg>
+        <figcaption>ME 218B Orange Creamsicle — autonomous dual-PIC32 SPI Leader/Follower robot architecture.</figcaption>
+      </figure>
+
+      <h2>ME 218C — Abacadabra (Spring 2026)</h2>
+      <p>
+        Built with Yuhao Huai, Nachiketh Karthik, and Hannah Watkins (<a href="https://sites.google.com/stanford.edu/abacadabra/home" target="_blank" rel="noopener">Project Google Site ↗</a>). A steampunk-themed RC watercraft (<strong>Quackraft</strong>) and handheld controller (<strong>Mallard Module</strong>) designed for Terman Fountain, featuring XBee wireless communication on the class-wide protocol, waterproofed electronics, electromechanical indicators, and event-driven C firmware on PIC32 processors.
+      </p>
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 760 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ME 218C Abacadabra XBee wireless architecture">
+          <defs>
+            <marker id="arrow-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="28" y="14" width="276" height="84" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="166" y="38" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="10.8" font-weight="700">Mallard Module (Controller)</text>
+          <text x="166" y="59" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="9.5">PIC32 + User Controls &amp; Indicators</text>
+          <text x="166" y="79" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="9.5">XBee Wireless Transceiver</text>
+
+          <line x1="308" y1="56" x2="452" y2="56" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4" marker-start="url(#arrow-c)" marker-end="url(#arrow-c)"/>
+          <text x="380" y="45" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="9.5" font-weight="700">XBee Radio Link</text>
+          <text x="380" y="73" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="8.6">Class-wide protocol</text>
+
+          <rect x="456" y="14" width="276" height="84" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="594" y="38" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="10.8" font-weight="700">Quackraft (RC Watercraft)</text>
+          <text x="594" y="59" text-anchor="middle" fill="#1e293b" font-family="sans-serif" font-size="9.5">Waterproofed PIC32 Electronics</text>
+          <text x="594" y="79" text-anchor="middle" fill="#1e293b" font-family="sans-serif" font-size="9.5">Propulsion &amp; Electromechanical Effects</text>
+        </svg>
+        <figcaption>ME 218C Abacadabra — paired handheld controller and waterproofed RC watercraft communicating over XBee.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 14%;">Quarter</th>
+              <th style="width: 24%;">Project</th>
+              <th style="width: 20%;">Controller</th>
+              <th style="width: 42%;">External Project Page</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fall 2025</td>
+              <td><strong>218A · STEAM Engine Sim</strong></td>
+              <td>PIC32MX170F256B</td>
+              <td><a href="https://sites.google.com/stanford.edu/steamenginesim" target="_blank" rel="noopener">sites.google.com/stanford.edu/steamenginesim</a></td>
+            </tr>
+            <tr>
+              <td>Winter 2026</td>
+              <td><strong>218B · Orange Creamsicle</strong></td>
+              <td>2× PIC32MX (SPI)</td>
+              <td><a href="https://sites.google.com/stanford.edu/me218b-2026-orange-creamsicle" target="_blank" rel="noopener">sites.google.com/stanford.edu/me218b-2026-orange-creamsicle</a></td>
+            </tr>
+            <tr>
+              <td>Spring 2026</td>
+              <td><strong>218C · Abacadabra</strong></td>
+              <td>PIC32 + XBee</td>
+              <td><a href="https://sites.google.com/stanford.edu/abacadabra/home" target="_blank" rel="noopener">sites.google.com/stanford.edu/abacadabra/home</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Dylan Win</span>
+      <a href="../index.html">← Return to Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>

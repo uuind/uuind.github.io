@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framework Laptop Dual USB-C Expansion Card | Dylan Win</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html">Dylan Win</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Projects</a>
+        <a href="../assets/Dylan_Win_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="mailto:dylanwind873@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">← Back to Portfolio</a></div>
+      <h1>Framework Laptop Dual USB-C Expansion Card (R1 / R2)</h1>
+      <p class="article-lead">
+        Independent 4-layer, 1 mm-thick expansion bay PCB turning a single Framework Laptop USB-C slot into two flush, switched, overcurrent-protected USB 2.0 Type-C ports.
+      </p>
+      <div class="article-meta">
+        <span><strong>Type:</strong> Independent 4-Layer PCB</span>
+        <span><strong>Revisions:</strong> Rev 1 → Rev 2</span>
+        <span><strong>EDA:</strong> EasyEDA Pro</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href="../assets/framework-dual-usb-c-expansion.pdf" target="_blank" rel="noopener">Download Full PDF Write-Up</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="article-body">
+      <h2>Compact Form Factor &amp; DFM Consolidation</h2>
+      <p>
+        Designed specifically for the tight mechanical envelope of a Framework Laptop expansion card bay, Rev 2 grew slightly from 26.00 × 24.28 mm (R1) to 26.00 × 29.25 mm (+4.97 mm) to replace protruding male plugs (<code>U263-241N-4BQC14</code>) with flush female receptacles (<code>TYPE-C 16PIN 2MD(073)</code>). Simultaneously, the layout consolidated from 59 double-sided parts down to <strong>55 single-sided top-side parts</strong>, lowering assembly complexity and cost.
+      </p>
+
+      <div class="kpi-row cols-4">
+        <div class="kpi-box">
+          <div class="kpi-num">26.0 × 29.25</div>
+          <div class="kpi-lbl">Rev 2 PCB outline (mm)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">4-Layer</div>
+          <div class="kpi-lbl">1.0 mm target stackup</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">59 → 55</div>
+          <div class="kpi-lbl">Double-sided → single-sided parts</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">88 Vias</div>
+          <div class="kpi-lbl">0.305 mm plated vias (R2)</div>
+        </div>
+      </div>
+
+      <h2>Signal &amp; Power Architecture</h2>
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 800 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Framework Dual USB-C Expansion Card block diagram">
+          <defs>
+            <marker id="arrow-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <!-- Host Plug -->
+          <rect x="14" y="42" width="160" height="110" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <rect x="14" y="42" width="160" height="30" rx="7" fill="#0f172a"/>
+          <rect x="14" y="60" width="160" height="12" fill="#0f172a"/>
+          <text x="94" y="62" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10.8" font-weight="700">Host USB-C Plug</text>
+          <text x="26" y="96" fill="#1e293b" font-family="sans-serif" font-size="9.6">• 5 V VBUS_HOST</text>
+          <text x="26" y="116" fill="#1e293b" font-family="sans-serif" font-size="9.6">• USB 2.0 D+ / D−</text>
+          <text x="26" y="136" fill="#1e293b" font-family="sans-serif" font-size="9.6">• Host CC sensing</text>
+
+          <line x1="176" y1="97" x2="232" y2="97" stroke="#2563eb" stroke-width="2" marker-start="url(#arrow-u)" marker-end="url(#arrow-u)"/>
+
+          <!-- Core Hub & Power -->
+          <rect x="234" y="18" width="286" height="158" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+          <rect x="234" y="18" width="286" height="30" rx="7" fill="#2563eb"/>
+          <rect x="234" y="36" width="286" height="12" fill="#2563eb"/>
+          <text x="377" y="38" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10.8" font-weight="700">Hub, Regulation &amp; Protection</text>
+          <text x="248" y="70" fill="#1e293b" font-family="sans-serif" font-size="9.8">• Microchip USB2422T/MJ (2-port USB 2.0 hub)</text>
+          <text x="248" y="92" fill="#1e293b" font-family="sans-serif" font-size="9.8">• AP63203WU-7 (5 V → 3.3 V buck converter)</text>
+          <text x="248" y="114" fill="#1e293b" font-family="sans-serif" font-size="9.8">• TPS22996DRLR dual load switch + PTC fuses</text>
+          <text x="248" y="136" fill="#1e293b" font-family="sans-serif" font-size="9.8">• SN74LVC1G97DBVR CC arbitration logic</text>
+          <text x="248" y="158" fill="#475569" font-family="sans-serif" font-size="9">R2: BSS84DW-7-F dual P-FETs on 5 V VBUS</text>
+
+          <line x1="522" y1="68" x2="578" y2="68" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-u)"/>
+          <line x1="522" y1="128" x2="578" y2="128" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-u)"/>
+
+          <!-- Downstream Ports -->
+          <rect x="580" y="34" width="204" height="58" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="682" y="59" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="700">Port 1 · Flush USB-C</text>
+          <text x="682" y="77" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="8.8">BSMD1812-350-16V PTC</text>
+
+          <rect x="580" y="102" width="204" height="58" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="682" y="127" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="10.5" font-weight="700">Port 2 · Flush USB-C</text>
+          <text x="682" y="145" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="8.8">BSMD1812-350-16V PTC</text>
+        </svg>
+        <figcaption>2-port USB 2.0 hub, switched power distribution, and CC arbitration logic inside a 1 mm-thick 4-layer stackup.</figcaption>
+      </figure>
+
+      <h2>R1 → R2 Changes &amp; Schematic Review Catches</h2>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>R1 → R2 Engineering Updates</h3>
+          <ul>
+            <li>Swapped protruding male plugs for flush female USB-C receptacles (+4.97 mm board length).</li>
+            <li>Consolidated from 59 double-sided parts to 55 single-sided top-layer parts.</li>
+            <li>Upgraded CC switches from R1 dual N-FETs (<code>DMN2004DWK</code> on 3.3 V) to R2 dual P-FETs (<code>BSS84DW-7-F</code> on 5 V <code>VBUS_HOST</code>).</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h3>Critical Schematic Review Catches</h3>
+          <ul>
+            <li><strong>CC MOSFET polarity catch:</strong> <code>U7/U8</code> active-HIGH gate logic driving P-FETs is inverted—flipping the gate configuration to NAND resolves port arbitration.</li>
+            <li><code>OCS1_N</code> / <code>OCS2_N</code> overcurrent sense pins on <code>U4</code> remain unconnected in R2.</li>
+            <li>Dedicated ESD/TVS diode arrays on D+/D− and CC lines flagged for the next spin.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Dylan Win</span>
+      <a href="../index.html">← Return to Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
